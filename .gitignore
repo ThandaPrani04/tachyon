@@ -1,0 +1,17 @@
+# Build output (one folder per CMake preset)
+build/
+out/
+compile_commands.json
+
+# Local study notes: never pushed
+learn/
+
+# Editors and tools
+.vscode/
+.idea/
+.cache/
+*.swp
+
+# Benchmark and profiler output
+perf.data*
+bench-results/*.json

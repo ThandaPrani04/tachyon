@@ -1,0 +1,6 @@
+# Always store and check out text files with LF line endings,
+# so scripts work on Linux even if someone edits them on Windows.
+* text=auto eol=lf
+
+*.sh    text eol=lf
+*.png   binary
