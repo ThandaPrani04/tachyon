@@ -6,8 +6,18 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+option(TACHYON_BUILD_TESTS "Build unit tests" ON)
+
+list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
+include(Dependencies)
+
 # Header-only for now: the .cpp files arrive with the thread pool (Step 11).
 add_library(tachyon INTERFACE)
 add_library(tachyon::tachyon ALIAS tachyon)
 target_include_directories(tachyon INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_features(tachyon INTERFACE cxx_std_20)
+
+if(TACHYON_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
