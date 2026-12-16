@@ -1,5 +1,7 @@
 # Tachyon
 
+[![CI](https://github.com/ThandaPrani04/tachyon/actions/workflows/ci.yml/badge.svg)](https://github.com/ThandaPrani04/tachyon/actions/workflows/ci.yml)
+
 A C++20 lock-free async runtime for low-latency work, in the spirit of
 Tokio (Rust) and Seastar (C++), built from scratch step by step.
 
