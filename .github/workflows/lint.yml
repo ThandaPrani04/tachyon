@@ -9,7 +9,7 @@ jobs:
   clang-format:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install clang-format
         run: scripts/ci/apt-install.sh clang-format-18
       - name: Check formatting
