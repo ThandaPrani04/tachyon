@@ -7,9 +7,11 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(TACHYON_BUILD_TESTS "Build unit tests" ON)
+set(TACHYON_SANITIZER "" CACHE STRING "address | undefined | thread | (empty)")
 
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
 include(CompilerWarnings)
+include(Sanitizers)
 include(Dependencies)
 
 # Header-only for now: the .cpp files arrive with the thread pool (Step 11).
