@@ -1,5 +1,7 @@
 #include <gtest/gtest.h>
 
+#include <thread>
+
 #include "tachyon/queue/mutex_queue.hpp"
 
 TEST(MutexQueue, PushPopInOrder) {
@@ -25,4 +27,22 @@ TEST(MutexQueue, SizeAndCapacity) {
     EXPECT_EQ(q.size(), 2U);
     EXPECT_EQ(q.pop(), 1);
     EXPECT_EQ(q.size(), 1U);
+}
+
+// One producer thread, one consumer (this thread), blocking push/pop.
+TEST(MutexQueue, BlockingTwoThreads) {
+    tachyon::MutexQueue<int> q(16);
+    constexpr int kN = 100000;
+    std::thread producer([&] {
+        for (int i = 0; i < kN; ++i)
+            q.push(i);
+    });
+    long long sum = 0;
+    for (int i = 0; i < kN; ++i) {
+        const int v = q.pop();
+        ASSERT_EQ(v, i);
+        sum += v;
+    }
+    producer.join();
+    EXPECT_EQ(sum, static_cast<long long>(kN) * (kN - 1) / 2);
 }
