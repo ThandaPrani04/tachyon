@@ -1,0 +1,8 @@
+# Throughput benchmarks use Google Benchmark (bench_*). Latency benchmarks
+# (latency_*) are plain programs that print p50/p99/p99.9 and write JSON.
+function(tachyon_add_bench name file)
+    add_executable(${name} ${file})
+    target_link_libraries(${name} PRIVATE tachyon::tachyon benchmark::benchmark)
+    target_include_directories(${name} PRIVATE ${PROJECT_SOURCE_DIR})
+    tachyon_set_warnings(${name})
+endfunction()
