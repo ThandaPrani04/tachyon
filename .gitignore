@@ -14,4 +14,4 @@ learn/
 
 # Benchmark and profiler output
 perf.data*
-bench-results/*.json
+bench-results/
