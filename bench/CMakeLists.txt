@@ -7,3 +7,12 @@ function(tachyon_add_bench name file)
     tachyon_set_warnings(${name})
 endfunction()
 tachyon_add_bench(bench_mutex_queue queue/bench_mutex_queue.cpp)
+
+function(tachyon_add_latency name file)
+    add_executable(${name} ${file})
+    target_link_libraries(${name} PRIVATE tachyon::tachyon)
+    target_include_directories(${name} PRIVATE ${PROJECT_SOURCE_DIR})
+    tachyon_set_warnings(${name})
+endfunction()
+
+tachyon_add_latency(latency_spsc latency/latency_spsc.cpp)

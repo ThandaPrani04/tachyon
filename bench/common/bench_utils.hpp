@@ -3,7 +3,11 @@
 #include <pthread.h>
 #include <sched.h>
 
+#include <cstdio>
 #include <cstdlib>
+#include <string>
+
+#include "bench/common/latency_histogram.hpp"
 
 namespace tachyon::bench {
 
@@ -27,6 +31,19 @@ inline void pin_to_cpu(int cpu) {
     CPU_ZERO(&set);
     CPU_SET(static_cast<unsigned>(cpu), &set);
     pthread_setaffinity_np(pthread_self(), sizeof(set), &set);
+}
+
+// Prints one aligned row and appends one JSON object to `json` (if open).
+inline void report(std::FILE* json, const std::string& name, LatencyHistogram& h, bool last) {
+    std::printf("%-28s n=%-9zu p50=%8.1f  p99=%8.1f  p99.9=%9.1f  max=%10.1f ns\n", name.c_str(),
+                h.count(), h.percentile(50), h.percentile(99), h.percentile(99.9), h.max());
+    if (json != nullptr) {
+        std::fprintf(json,
+                     "  {\"name\": \"%s\", \"count\": %zu, \"p50_ns\": %.1f, \"p99_ns\": %.1f, "
+                     "\"p999_ns\": %.1f, \"max_ns\": %.1f}%s\n",
+                     name.c_str(), h.count(), h.percentile(50), h.percentile(99),
+                     h.percentile(99.9), h.max(), last ? "" : ",");
+    }
 }
 
 }  // namespace tachyon::bench
