@@ -7,6 +7,7 @@ function(tachyon_add_bench name file)
     tachyon_set_warnings(${name})
 endfunction()
 tachyon_add_bench(bench_mutex_queue queue/bench_mutex_queue.cpp)
+tachyon_add_bench(bench_spsc queue/bench_spsc.cpp)
 
 function(tachyon_add_latency name file)
     add_executable(${name} ${file})
