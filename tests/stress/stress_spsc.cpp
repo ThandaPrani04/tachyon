@@ -8,11 +8,13 @@
 
 #include "tachyon/core/cpu_relax.hpp"
 #include "tachyon/queue/spsc_queue_v1.hpp"
+#include "tachyon/queue/spsc_queue_v2.hpp"
 #include "tests/stress_config.hpp"
 
 template <typename Q>
 class SpscStress : public ::testing::Test {};
 using Types = ::testing::Types<tachyon::SpscQueueV1<std::uint64_t, 1024>,
+                               tachyon::SpscQueueV2<std::uint64_t, 1024>,
                                tachyon::SpscQueueV1<std::uint64_t, 2>>;  // tiny: always full/empty
 TYPED_TEST_SUITE(SpscStress, Types);
 

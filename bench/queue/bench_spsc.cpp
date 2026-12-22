@@ -8,6 +8,7 @@
 #include "bench/queue/transfer.hpp"
 #include "tachyon/queue/mutex_queue.hpp"
 #include "tachyon/queue/spsc_queue_v1.hpp"
+#include "tachyon/queue/spsc_queue_v2.hpp"
 
 namespace {
 using tachyon::bench::kQueueCap;
@@ -26,6 +27,11 @@ void BM_Spsc(benchmark::State& s) {
 BENCHMARK(BM_MutexQueue)->UseRealTime()->Unit(benchmark::kMillisecond)->MinTime(1.0);
 BENCHMARK(BM_Spsc<tachyon::SpscQueueV1>)
     ->Name("BM_SpscV1_naive")
+    ->UseRealTime()
+    ->Unit(benchmark::kMillisecond)
+    ->MinTime(1.0);
+BENCHMARK(BM_Spsc<tachyon::SpscQueueV2>)
+    ->Name("BM_SpscV2_padded")
     ->UseRealTime()
     ->Unit(benchmark::kMillisecond)
     ->MinTime(1.0);
