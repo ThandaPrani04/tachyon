@@ -4,11 +4,12 @@
 #include <memory>
 
 #include "tachyon/queue/spsc_queue_v1.hpp"
+#include "tachyon/queue/spsc_queue_v2.hpp"
 
 template <typename Q>
 class SpscTest : public ::testing::Test {};
 
-using SpscTypes = ::testing::Types<tachyon::SpscQueueV1<int, 4>>;
+using SpscTypes = ::testing::Types<tachyon::SpscQueueV1<int, 4>, tachyon::SpscQueueV2<int, 4>>;
 TYPED_TEST_SUITE(SpscTest, SpscTypes);
 
 TYPED_TEST(SpscTest, StartsEmpty) {
