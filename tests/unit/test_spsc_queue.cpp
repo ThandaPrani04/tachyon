@@ -2,14 +2,17 @@
 #include <gtest/gtest.h>
 
 #include <memory>
+#include <string>
 
+#include "tachyon/queue/spsc_queue.hpp"
 #include "tachyon/queue/spsc_queue_v1.hpp"
 #include "tachyon/queue/spsc_queue_v2.hpp"
 
 template <typename Q>
 class SpscTest : public ::testing::Test {};
 
-using SpscTypes = ::testing::Types<tachyon::SpscQueueV1<int, 4>, tachyon::SpscQueueV2<int, 4>>;
+using SpscTypes = ::testing::Types<tachyon::SpscQueueV1<int, 4>, tachyon::SpscQueueV2<int, 4>,
+                                   tachyon::SpscQueue<int, 4>>;
 TYPED_TEST_SUITE(SpscTest, SpscTypes);
 
 TYPED_TEST(SpscTest, StartsEmpty) {
@@ -53,4 +56,13 @@ TYPED_TEST(SpscTest, WrapsAroundManyTimes) {
     while (q->try_pop(v))
         EXPECT_EQ(v, next_out++);
     EXPECT_EQ(next_in, next_out);
+}
+
+TEST(SpscQueue, MovesNonTrivialTypes) {
+    auto q = std::make_unique<tachyon::SpscQueue<std::string, 8>>();
+    std::string big(100, 'x');
+    ASSERT_TRUE(q->try_push(big));
+    std::string out;
+    ASSERT_TRUE(q->try_pop(out));
+    EXPECT_EQ(out, big);
 }
