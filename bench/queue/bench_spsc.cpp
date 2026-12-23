@@ -7,6 +7,7 @@
 
 #include "bench/queue/transfer.hpp"
 #include "tachyon/queue/mutex_queue.hpp"
+#include "tachyon/queue/spsc_queue.hpp"
 #include "tachyon/queue/spsc_queue_v1.hpp"
 #include "tachyon/queue/spsc_queue_v2.hpp"
 
@@ -32,6 +33,11 @@ BENCHMARK(BM_Spsc<tachyon::SpscQueueV1>)
     ->MinTime(1.0);
 BENCHMARK(BM_Spsc<tachyon::SpscQueueV2>)
     ->Name("BM_SpscV2_padded")
+    ->UseRealTime()
+    ->Unit(benchmark::kMillisecond)
+    ->MinTime(1.0);
+BENCHMARK(BM_Spsc<tachyon::SpscQueue>)
+    ->Name("BM_SpscV3_cached")
     ->UseRealTime()
     ->Unit(benchmark::kMillisecond)
     ->MinTime(1.0);

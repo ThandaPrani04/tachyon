@@ -5,12 +5,16 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
+#include <memory>
 #include <thread>
 
 #include "bench/common/bench_utils.hpp"
 #include "tachyon/core/clock.hpp"
 #include "tachyon/core/cpu_relax.hpp"
 #include "tachyon/queue/mutex_queue.hpp"
+#include "tachyon/queue/spsc_queue.hpp"
+#include "tachyon/queue/spsc_queue_v1.hpp"
+#include "tachyon/queue/spsc_queue_v2.hpp"
 
 namespace {
 constexpr std::size_t kCap = 1024;
@@ -46,6 +50,13 @@ tachyon::bench::LatencyHistogram ping_pong(Q& to_b, Q& to_a, std::uint64_t sampl
     echo.join();
     return h;
 }
+
+template <template <class, std::size_t> class Q>
+tachyon::bench::LatencyHistogram run_spsc(std::uint64_t n, const tachyon::TscClock& clk) {
+    auto a = std::make_unique<Q<std::uint64_t, kCap>>();
+    auto b = std::make_unique<Q<std::uint64_t, kCap>>();
+    return ping_pong(*a, *b, n, clk);
+}
 }  // namespace
 
 int main(int argc, char** argv) {
@@ -59,7 +70,13 @@ int main(int argc, char** argv) {
 
     tachyon::MutexQueue<std::uint64_t> ma(kCap), mb(kCap);
     auto hm = ping_pong(ma, mb, n, clk);
-    tachyon::bench::report(json, "rtt_mutex_queue", hm, true);
+    tachyon::bench::report(json, "rtt_mutex_queue", hm, false);
+    auto h1 = run_spsc<tachyon::SpscQueueV1>(n, clk);
+    tachyon::bench::report(json, "rtt_spsc_v1_naive", h1, false);
+    auto h2 = run_spsc<tachyon::SpscQueueV2>(n, clk);
+    tachyon::bench::report(json, "rtt_spsc_v2_padded", h2, false);
+    auto h3 = run_spsc<tachyon::SpscQueue>(n, clk);
+    tachyon::bench::report(json, "rtt_spsc_v3_cached", h3, true);
 
     if (json != nullptr) {
         std::fprintf(json, "]\n");
