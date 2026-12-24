@@ -8,8 +8,9 @@
 namespace tachyon::test {
 
 inline std::uint64_t stress_iters(std::uint64_t normal_default) {
-    if (const char* s = std::getenv("TACHYON_STRESS_ITERS"))
-        return std::strtoull(s, nullptr, 10);
+    const char* s = std::getenv("TACHYON_STRESS_ITERS");
+    if (s != nullptr && *s != '\0')
+        return std::strtoull(s, nullptr, 10);  // empty = not set
 #if defined(__has_feature)
 #if __has_feature(thread_sanitizer) || __has_feature(address_sanitizer)
 #define TACHYON_TEST_SANITIZED 1  // clang

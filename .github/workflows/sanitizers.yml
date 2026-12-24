@@ -26,5 +26,9 @@ jobs:
         run: cmake --preset ${{ matrix.preset }}
       - name: Build
         run: cmake --build --preset ${{ matrix.preset }} -j"$(nproc)"
+      # Under TSan every atomic operation is ~10x slower, and the runner has
+      # only 4 cores for up to 16 producer threads: keep stress tests short.
       - name: Test
         run: ctest --preset ${{ matrix.preset }}
+        env:
+          TACHYON_STRESS_ITERS: ${{ matrix.preset == 'tsan' && '200000' || '' }}
