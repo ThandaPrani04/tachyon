@@ -8,6 +8,7 @@ function(tachyon_add_bench name file)
 endfunction()
 tachyon_add_bench(bench_mutex_queue queue/bench_mutex_queue.cpp)
 tachyon_add_bench(bench_spsc queue/bench_spsc.cpp)
+tachyon_add_bench(bench_mpsc queue/bench_mpsc.cpp)
 
 function(tachyon_add_latency name file)
     add_executable(${name} ${file})
