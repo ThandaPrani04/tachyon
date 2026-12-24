@@ -15,6 +15,6 @@ foreach(t smoke core mutex_queue histogram spsc_queue mpsc_queue)
 endforeach()
 
 # Stress tests: many threads, millions of operations, nothing lost.
-foreach(t spsc)
+foreach(t spsc mpsc)
     tachyon_add_test(stress_${t} stress stress/stress_${t}.cpp)
 endforeach()
