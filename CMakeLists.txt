@@ -15,11 +15,16 @@ include(CompilerWarnings)
 include(Sanitizers)
 include(Dependencies)
 
-# Header-only for now: the .cpp files arrive with the thread pool (Step 11).
-add_library(tachyon INTERFACE)
+find_package(Threads REQUIRED)
+
+# Templates live in headers (include/tachyon/); normal classes in src/.
+add_library(tachyon
+    src/sched/thread_pool.cpp)
 add_library(tachyon::tachyon ALIAS tachyon)
-target_include_directories(tachyon INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/include)
-target_compile_features(tachyon INTERFACE cxx_std_20)
+target_include_directories(tachyon PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_compile_features(tachyon PUBLIC cxx_std_20)
+target_link_libraries(tachyon PUBLIC Threads::Threads)
+tachyon_set_warnings(tachyon)
 
 if(TACHYON_BUILD_TESTS)
     enable_testing()

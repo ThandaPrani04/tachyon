@@ -10,7 +10,7 @@ function(tachyon_add_test name label src)
     gtest_discover_tests(${name} PROPERTIES LABELS ${label} TIMEOUT 300 DISCOVERY_TIMEOUT 60)
 endfunction()
 
-foreach(t smoke core mutex_queue histogram spsc_queue mpsc_queue)
+foreach(t smoke core mutex_queue histogram spsc_queue mpsc_queue job thread_pool)
     tachyon_add_test(test_${t} unit unit/test_${t}.cpp)
 endforeach()
 
