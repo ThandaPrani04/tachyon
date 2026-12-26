@@ -22,7 +22,7 @@ namespace tachyon {
 class ThreadPool {
 public:
     explicit ThreadPool(std::size_t num_threads = std::thread::hardware_concurrency());
-    ~ThreadPool();  // stops the workers and joins them
+    ~ThreadPool();  // drains all pending jobs, then joins the workers
 
     void submit(Job job);
     void wait_idle();  // block until no job is queued or running

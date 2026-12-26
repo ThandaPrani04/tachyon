@@ -39,8 +39,9 @@ void ThreadPool::worker_loop() {
     for (;;) {
         // Sleep until there is a job, or we are stopping.
         cv_work_.wait(lock, [&] { return stopping_ || !jobs_.empty(); });
-        if (stopping_)
-            return;
+        // Graceful shutdown: keep running jobs until the queue is empty.
+        if (jobs_.empty())
+            return;  // only reached when stopping_
         Job job = std::move(jobs_.front());
         jobs_.pop_front();
         ++active_;
